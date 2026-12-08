@@ -1,0 +1,83 @@
+import {
+  Baby,
+  BookOpen,
+  Building,
+  Download,
+  Droplets,
+  FileCheck,
+  FileText,
+  GraduationCap,
+  HeartHandshake,
+  HeartPulse,
+  House,
+  IndianRupee,
+  LandPlot,
+  Landmark,
+  LayoutGrid,
+  Lightbulb,
+  Map,
+  Percent,
+  Phone,
+  Recycle,
+  Route,
+  Scale,
+  School,
+  ScrollText,
+  Search,
+  Sprout,
+  Stethoscope,
+  Store,
+  Trees,
+  UserRoundPen,
+  Users,
+  UsersRound,
+  Vote,
+  type LucideProps,
+} from "lucide-react";
+
+/**
+ * Icons are referenced by name in mock data so the data stays plain,
+ * serialisable objects (ready to come from a database later).
+ */
+const icons = {
+  baby: Baby,
+  book: BookOpen,
+  building: Building,
+  droplets: Droplets,
+  fileCheck: FileCheck,
+  fileText: FileText,
+  graduation: GraduationCap,
+  health: HeartPulse,
+  house: House,
+  rupee: IndianRupee,
+  land: LandPlot,
+  landmark: Landmark,
+  grid: LayoutGrid,
+  light: Lightbulb,
+  map: Map,
+  percent: Percent,
+  road: Route,
+  school: School,
+  scroll: ScrollText,
+  sprout: Sprout,
+  clinic: Stethoscope,
+  store: Store,
+  trees: Trees,
+  users: Users,
+  family: UsersRound,
+  download: Download,
+  marriage: HeartHandshake,
+  phone: Phone,
+  clean: Recycle,
+  rti: Scale,
+  search: Search,
+  userPen: UserRoundPen,
+  vote: Vote,
+} as const;
+
+export type IconName = keyof typeof icons;
+
+export function Icon({ name, ...props }: { name: IconName } & LucideProps) {
+  const Component = icons[name];
+  return <Component aria-hidden="true" {...props} />;
+}

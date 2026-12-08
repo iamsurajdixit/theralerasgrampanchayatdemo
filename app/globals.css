@@ -1,26 +1,678 @@
 @import "tailwindcss";
 
+/*
+ * Raleras Gram Panchayat design system.
+ *
+ * Every colour is a CSS variable with a Day value (:root) and a Night value
+ * ([data-theme="dark"]). Components use the semantic Tailwind utilities
+ * generated below (bg-card, text-ink-muted, bg-primary …), so they follow the
+ * active theme without any `dark:` classes.
+ *
+ * The theme attribute is set before first paint by the inline script in
+ * components/theme/theme-script.tsx. Without JavaScript the system
+ * preference is used through the prefers-color-scheme fallback below.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/* Colour tokens                                                       */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Palette: indigo and violet with a soft warm accent.
+ * Day: primary #5146A5, secondary #7566C7, accent #E8A44A.
+ * Night: primary #A99AFB, secondary #C0B5FF, accent #F2BB70.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Surfaces */
+  --c-page: #f8f7fc;
+  --c-subtle: #f1eff9;
+  --c-card: #ffffff;
+  --c-raised: #ffffff;
+
+  /* Text. #6D6A7C keeps 4.5:1 on the lavender section background. */
+  --c-ink: #25243a;
+  --c-ink-muted: #545166;
+  --c-ink-soft: #6d6a7c;
+
+  /* Lines */
+  --c-line: #e8e5f0;
+  --c-line-strong: #d4cfe4;
+
+  /* Primary (solid fills, e.g. buttons) */
+  --c-primary: #5146a5;
+  --c-primary-hover: #42388c;
+  --c-on-primary: #ffffff;
+  --c-secondary: #7566c7;
+
+  /* Warm accent (highlights only, never body text on light backgrounds) */
+  --c-accent: #e8a44a;
+  --c-accent-soft: #fcf1e1;
+  --c-accent-ink: #8a5310;
+
+  /* Brand scale: tints (50–300) and text/icon indigo (500–900). */
+  --c-brand-50: #f1effa;
+  --c-brand-100: #e6e2f7;
+  --c-brand-200: #d0c9ef;
+  --c-brand-300: #aea3e1;
+  --c-brand-400: #7566c7;
+  --c-brand-500: #6457bc;
+  --c-brand-600: #5a4eb1;
+  --c-brand-700: #5146a5;
+  --c-brand-800: #42388c;
+  --c-brand-900: #332b6e;
+
+  /* Deep band (footer, contact band) */
+  --c-deep: #29235f;
+  --c-deep-line: #3d3679;
+  --c-on-deep: #f5f3ff;
+  --c-on-deep-muted: #cdc8ec;
+  --c-on-deep-accent: #f2bb70;
+
+  /* Gradients (used selectively: hero, key CTAs, highlights) */
+  --g-primary: linear-gradient(135deg, #5146a5 0%, #7566c7 100%);
+  --g-primary-hover: linear-gradient(135deg, #42388c 0%, #6457bc 100%);
+  --g-soft: linear-gradient(135deg, #f1effa 0%, #f8f7fc 55%, #fcf4e8 100%);
+  --g-lavender: linear-gradient(135deg, #7566c7 0%, #b9aef0 100%);
+  --g-accent: linear-gradient(90deg, #5146a5 0%, #7566c7 55%, #e8a44a 100%);
+  --g-deep: linear-gradient(135deg, #29235f 0%, #3c3285 100%);
+
+  /* Supporting tones (used sparingly) */
+  --c-notice-50: #fdf5e8;
+  --c-notice-200: #f0d4a6;
+  --c-notice-700: #8a5310;
+  --c-info-50: #eef3fb;
+  --c-info-200: #c6d7f0;
+  --c-info-700: #2b5a99;
+  --c-danger-50: #fdf0ef;
+  --c-danger-200: #f2c5c1;
+  --c-danger-600: #b42318;
+  --c-danger-700: #912018;
+  --c-danger-solid: #b42318;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(40 30 90 / 0.04), 0 1px 3px rgb(40 30 90 / 0.05);
+  --shadow-hover: 0 2px 4px rgb(40 30 90 / 0.05), 0 12px 28px -6px rgb(60 45 140 / 0.16);
+  --shadow-raised: 0 4px 8px rgb(40 30 90 / 0.06), 0 18px 44px -8px rgb(60 45 140 / 0.22);
+
+  --backdrop: rgb(17 15 40 / 0.55);
+  --header-bg: rgb(248 247 252 / 0.9);
+
+  /* Status chart colours (validated for colour-vision deficiency with the
+     dataviz palette checker; always shown with an icon and a label). Order in
+     charts: approved, pending, under review, rejected, so red and green never touch. */
+  --chart-approved: #1f9a4a;
+  --chart-pending: #e3a21a;
+  --chart-review: #3b82c4;
+  --chart-rejected: #dc3c3d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-page: #11111b;
+  --c-subtle: #191929;
+  --c-card: #202036;
+  --c-raised: #282842;
+
+  --c-ink: #f5f3ff;
+  --c-ink-muted: #d4d0e4;
+  --c-ink-soft: #b6b2c8;
+
+  --c-line: #37344f;
+  --c-line-strong: #4a4669;
+
+  --c-primary: #a99afb;
+  --c-primary-hover: #c0b5ff;
+  --c-on-primary: #15122e;
+  --c-secondary: #c0b5ff;
+
+  --c-accent: #f2bb70;
+  --c-accent-soft: #2e2519;
+  --c-accent-ink: #f2bb70;
+
+  --c-brand-50: #252341;
+  --c-brand-100: #2c2950;
+  --c-brand-200: #3b3669;
+  --c-brand-300: #554d93;
+  --c-brand-400: #8a7ce6;
+  --c-brand-500: #a99afb;
+  --c-brand-600: #a99afb;
+  --c-brand-700: #b8abfc;
+  --c-brand-800: #c0b5ff;
+  --c-brand-900: #ddd6ff;
+
+  --c-deep: #0c0c15;
+  --c-deep-line: #2a2840;
+  --c-on-deep: #f5f3ff;
+  --c-on-deep-muted: #b6b2c8;
+  --c-on-deep-accent: #f2bb70;
+
+  --g-primary: linear-gradient(135deg, #a99afb 0%, #c0b5ff 100%);
+  --g-primary-hover: linear-gradient(135deg, #b8abfc 0%, #d4ccff 100%);
+  --g-soft: linear-gradient(135deg, #1d1c33 0%, #191929 55%, #231f24 100%);
+  --g-lavender: linear-gradient(135deg, #8a7ce6 0%, #c0b5ff 100%);
+  --g-accent: linear-gradient(90deg, #a99afb 0%, #c0b5ff 55%, #f2bb70 100%);
+  --g-deep: linear-gradient(135deg, #16152a 0%, #221f42 100%);
+
+  --c-notice-50: #2b2316;
+  --c-notice-200: #5c4520;
+  --c-notice-700: #f2bb70;
+  --c-info-50: #172236;
+  --c-info-200: #2c4163;
+  --c-info-700: #9cc0f0;
+  --c-danger-50: #2e1715;
+  --c-danger-200: #5e2a26;
+  --c-danger-600: #f08a80;
+  --c-danger-700: #f5a39b;
+  --c-danger-solid: #c2362b;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 28px -8px rgb(0 0 0 / 0.55);
+  --shadow-raised: 0 4px 8px rgb(0 0 0 / 0.35), 0 20px 44px -8px rgb(0 0 0 / 0.6);
+
+  --backdrop: rgb(0 0 0 / 0.65);
+  --header-bg: rgb(17 17 27 / 0.88);
+
+  --chart-approved: #23874a;
+  --chart-pending: #c48a17;
+  --chart-review: #3f86c9;
+  --chart-rejected: #e0504f;
 }
 
+/* No JavaScript: follow the system preference. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --c-page: #11111b;
+    --c-subtle: #191929;
+    --c-card: #202036;
+    --c-raised: #282842;
+    --c-ink: #f5f3ff;
+    --c-ink-muted: #d4d0e4;
+    --c-ink-soft: #b6b2c8;
+    --c-line: #37344f;
+    --c-line-strong: #4a4669;
+    --c-primary: #a99afb;
+    --c-primary-hover: #c0b5ff;
+    --c-on-primary: #15122e;
+    --c-secondary: #c0b5ff;
+    --c-accent: #f2bb70;
+    --c-accent-soft: #2e2519;
+    --c-accent-ink: #f2bb70;
+    --c-brand-50: #252341;
+    --c-brand-100: #2c2950;
+    --c-brand-200: #3b3669;
+    --c-brand-300: #554d93;
+    --c-brand-400: #8a7ce6;
+    --c-brand-500: #a99afb;
+    --c-brand-600: #a99afb;
+    --c-brand-700: #b8abfc;
+    --c-brand-800: #c0b5ff;
+    --c-brand-900: #ddd6ff;
+    --c-deep: #0c0c15;
+    --c-deep-line: #2a2840;
+    --c-on-deep: #f5f3ff;
+    --c-on-deep-muted: #b6b2c8;
+    --c-on-deep-accent: #f2bb70;
+    --g-primary: linear-gradient(135deg, #a99afb 0%, #c0b5ff 100%);
+    --g-primary-hover: linear-gradient(135deg, #b8abfc 0%, #d4ccff 100%);
+    --g-soft: linear-gradient(135deg, #1d1c33 0%, #191929 55%, #231f24 100%);
+    --g-lavender: linear-gradient(135deg, #8a7ce6 0%, #c0b5ff 100%);
+    --g-accent: linear-gradient(90deg, #a99afb 0%, #c0b5ff 55%, #f2bb70 100%);
+    --g-deep: linear-gradient(135deg, #16152a 0%, #221f42 100%);
+    --c-notice-50: #2b2316;
+    --c-notice-200: #5c4520;
+    --c-notice-700: #f2bb70;
+    --c-info-50: #172236;
+    --c-info-200: #2c4163;
+    --c-info-700: #9cc0f0;
+    --c-danger-50: #2e1715;
+    --c-danger-200: #5e2a26;
+    --c-danger-600: #f08a80;
+    --c-danger-700: #f5a39b;
+    --c-danger-solid: #c2362b;
+    --header-bg: rgb(17 17 27 / 0.88);
+    --backdrop: rgb(0 0 0 / 0.65);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------ */
+/* Tailwind theme (utilities read the variables above)                 */
+/* ------------------------------------------------------------------ */
+
+@theme inline {
+  /* Typography: Mukta for Devanagari and body text, Noto Sans for English headings. */
+  --font-sans: var(--font-mukta), "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --font-display-en: var(--font-noto-sans), var(--font-mukta), system-ui, sans-serif;
+
+  --color-page: var(--c-page);
+  --color-subtle: var(--c-subtle);
+  --color-card: var(--c-card);
+  --color-raised: var(--c-raised);
+  /* Legacy names kept so existing classes keep working. */
+  --color-surface: var(--c-page);
+  --color-surface-muted: var(--c-subtle);
+
+  --color-ink: var(--c-ink);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-secondary: var(--c-secondary);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-on-primary: var(--c-on-primary);
+
+  --color-brand-50: var(--c-brand-50);
+  --color-brand-100: var(--c-brand-100);
+  --color-brand-200: var(--c-brand-200);
+  --color-brand-300: var(--c-brand-300);
+  --color-brand-400: var(--c-brand-400);
+  --color-brand-500: var(--c-brand-500);
+  --color-brand-600: var(--c-brand-600);
+  --color-brand-700: var(--c-brand-700);
+  --color-brand-800: var(--c-brand-800);
+  --color-brand-900: var(--c-brand-900);
+
+  --color-deep: var(--c-deep);
+  --color-deep-line: var(--c-deep-line);
+  --color-on-deep: var(--c-on-deep);
+  --color-on-deep-muted: var(--c-on-deep-muted);
+  --color-on-deep-accent: var(--c-on-deep-accent);
+
+  --color-notice-50: var(--c-notice-50);
+  --color-notice-200: var(--c-notice-200);
+  --color-notice-700: var(--c-notice-700);
+  --color-info-50: var(--c-info-50);
+  --color-info-200: var(--c-info-200);
+  --color-info-700: var(--c-info-700);
+  --color-danger-50: var(--c-danger-50);
+  --color-danger-200: var(--c-danger-200);
+  --color-danger-600: var(--c-danger-600);
+  --color-danger-700: var(--c-danger-700);
+  --color-danger-solid: var(--c-danger-solid);
+
+  --color-chart-approved: var(--chart-approved);
+  --color-chart-pending: var(--chart-pending);
+  --color-chart-review: var(--chart-review);
+  --color-chart-rejected: var(--chart-rejected);
+
+  /* Shape: calm, slightly rounded corners */
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-hover: var(--shadow-hover);
+  --shadow-raised: var(--shadow-raised);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    /* 17px base keeps body copy comfortable for senior citizens. */
+    font-size: 106.25%;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--c-page);
+  }
+
+  body {
+    background-color: var(--c-page);
+    color: var(--c-ink);
+    /* Devanagari needs generous leading so matras never collide or clip. */
+    line-height: 1.7;
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--c-ink);
+    /* 1.35 leaves room for Devanagari ascenders (ि ी ं) and descenders (ु ृ). */
+    line-height: 1.35;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.005em;
+  }
+
+  /* English headings use Noto Sans; Devanagari text inside them falls back to Mukta. */
+  :lang(en) :is(h1, h2, h3) {
+    font-family: var(--font-display-en);
+    letter-spacing: -0.015em;
+  }
+  :lang(en) :is(h1, h2) {
+    line-height: 1.25;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--c-brand-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--c-brand-200);
+    color: var(--c-ink);
+  }
+
+  dialog::backdrop {
+    background-color: var(--backdrop);
+  }
+
+  /* Gentle colour change when switching Day/Night. Only colours animate. */
+  html[data-theme-switching],
+  html[data-theme-switching] *,
+  html[data-theme-switching] *::before,
+  html[data-theme-switching] *::after {
+    transition:
+      background-color 280ms ease,
+      border-color 280ms ease,
+      color 200ms ease,
+      fill 280ms ease !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Native <details> marker is replaced with our own chevron. */
+  .details-reset > summary {
+    list-style: none;
+  }
+  .details-reset > summary::-webkit-details-marker {
+    display: none;
+  }
+  .details-reset .details-chevron {
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  .details-reset[open] .details-chevron {
+    transform: rotate(180deg);
+  }
+  .details-reset[open] > summary + * {
+    animation: fade-down 220ms var(--ease-out-soft);
+  }
+
+  /* Theme switch: the knob position comes from the html attribute, so it is
+     correct on first paint, before React hydrates. */
+  .theme-knob {
+    transition: transform 260ms var(--ease-out-soft);
+  }
+  [data-theme="dark"] .theme-knob {
+    /* track width − knob width − borders and insets */
+    transform: translateX(calc(3.5rem - 1.5rem - 8px));
+  }
+  .theme-sun {
+    color: #b7791f;
+  }
+  [data-theme="dark"] .theme-sun {
+    color: var(--c-ink-soft);
+  }
+  .theme-moon {
+    color: var(--c-ink-soft);
+  }
+  [data-theme="dark"] .theme-moon {
+    color: #15122e;
+  }
+
+  /* Mobile menu panel: opens and closes smoothly where supported. */
+  .menu-panel {
+    transition:
+      opacity 220ms var(--ease-out-soft),
+      transform 220ms var(--ease-out-soft),
+      display 220ms allow-discrete;
+  }
+  .menu-panel[hidden] {
+    display: none;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  @starting-style {
+    .menu-panel:not([hidden]) {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  /* Dialogs: fade and lift in when opened. Closing is instant because the
+     dialog content is removed as soon as it closes. */
+  dialog.ui-dialog[open] {
+    transition:
+      opacity 220ms var(--ease-out-soft),
+      transform 240ms var(--ease-out-soft);
+  }
+  @starting-style {
+    dialog.ui-dialog[open] {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.98);
+    }
+  }
+  dialog.ui-dialog[open]::backdrop {
+    transition: opacity 220ms ease;
+  }
+  @starting-style {
+    dialog.ui-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Gallery viewer: cross-fade when moving between photos. */
+  .viewer-image {
+    animation: fade-in 260ms ease;
+  }
+
+  /* Admin drawer slide-in */
+  .drawer-panel {
+    animation: drawer-in 260ms var(--ease-out-soft);
+  }
+  .drawer-backdrop {
+    animation: fade-in 200ms ease;
+  }
+}
+
+/* Gradients: applied selectively (hero, key CTAs, highlights, deep bands). */
+@layer components {
+  .gradient-primary {
+    background-image: var(--g-primary);
+  }
+  .gradient-primary:hover {
+    background-image: var(--g-primary-hover);
+  }
+  .gradient-soft {
+    background-image: var(--g-soft);
+  }
+  .gradient-lavender {
+    background-image: var(--g-lavender);
+  }
+  .gradient-deep {
+    background-color: var(--c-deep);
+    background-image: var(--g-deep);
+  }
+  /* Thin indigo → violet → warm accent rule under section titles. */
+  .accent-rule {
+    display: block;
+    height: 4px;
+    width: 3.5rem;
+    border-radius: 999px;
+    background-image: var(--g-accent);
+  }
+  /* Highlighted words in headings. Falls back to the solid brand colour. */
+  .text-gradient {
+    color: var(--c-brand-700);
+    background-image: var(--g-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Room for Devanagari matras so they are not clipped. */
+    padding-block: 0.08em;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Hero entrance (runs once on load). */
+.hero-enter {
+  animation: fade-up 640ms var(--ease-out-soft) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+.hero-art {
+  animation: settle-in 900ms var(--ease-out-soft) 120ms both;
+}
+
+/*
+ * Scroll reveal. The inline script adds `data-motion` to <html> only when
+ * JavaScript, IntersectionObserver and full motion are available, so content
+ * is never hidden for anyone else. Elements are revealed with the Web
+ * Animations API, which does not touch React-managed attributes.
+ */
+html[data-motion] [data-reveal],
+html[data-motion] [data-reveal-stagger] > * {
+  opacity: 0;
+}
+
+/* Interactive card lift (hover only on devices that can hover). */
+@media (hover: hover) {
+  .lift {
+    transition:
+      transform 220ms var(--ease-out-soft),
+      box-shadow 220ms var(--ease-out-soft),
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+  .lift .lift-icon {
+    transition: transform 260ms var(--ease-out-soft);
+  }
+  .lift:hover .lift-icon {
+    transform: translateY(-2px) scale(1.06);
+  }
+  .lift .lift-arrow {
+    transition: transform 220ms var(--ease-out-soft);
+  }
+  .lift:hover .lift-arrow {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lift:hover,
+  .lift:hover .lift-icon,
+  .lift:hover .lift-arrow {
+    transform: none !important;
+  }
+}
+
+@media print {
+  /* Always print in Day colours, whatever theme is on screen. */
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --c-page: #ffffff;
+    --c-subtle: #ffffff;
+    --c-card: #ffffff;
+    --c-ink: #25243a;
+    --c-ink-muted: #545166;
+    --c-ink-soft: #6d6a7c;
+    --c-line: #e8e5f0;
+    --c-line-strong: #d4cfe4;
+    --c-brand-50: #f1effa;
+    --c-brand-700: #5146a5;
+    --c-brand-800: #42388c;
+    --c-brand-900: #332b6e;
+    --c-notice-50: #fdf5e8;
+    --c-notice-200: #f0d4a6;
+    --c-notice-700: #8a5310;
+  }
+  html[data-motion] [data-reveal],
+  html[data-motion] [data-reveal-stagger] > * {
+    opacity: 1 !important;
+  }
 }

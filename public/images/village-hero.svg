@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde3bf"/>
+      <stop offset=".45" stop-color="#fdf1dc"/>
+      <stop offset="1" stop-color="#eef6ea"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(690 190) scale(260)">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/>
+      <stop offset=".45" stop-color="#ffe2a8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffe9c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ecd9b3"/>
+      <stop offset="1" stop-color="#e2c695"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9e1b5"/>
+      <stop offset="1" stop-color="#a9d08f"/>
+    </linearGradient>
+    <!-- Mangalore / clay tile rows for कौलारू roofs -->
+    <pattern id="tiles" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#c4572f"/>
+      <path d="M0 8.5h12" stroke="#9f3f1f" stroke-width="1.6"/>
+      <path d="M6 0v8.5" stroke="#b04c28" stroke-width=".9"/>
+    </pattern>
+    <pattern id="tilesDark" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#a8482a"/>
+      <path d="M0 8.5h12" stroke="#853518" stroke-width="1.6"/>
+      <path d="M6 0v8.5" stroke="#953f20" stroke-width=".9"/>
+    </pattern>
+    <g id="neem">
+      <rect x="-5" y="-6" width="10" height="56" rx="4" fill="#7a5537"/>
+      <path d="M0 8 -16 -10M0 14 14 -6" stroke="#7a5537" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-30" cy="-22" r="30" fill="#3f8a52"/>
+      <circle cx="28" cy="-26" r="32" fill="#3f8a52"/>
+      <circle cx="0" cy="-48" r="36" fill="#4d9b5f"/>
+      <circle cx="-14" cy="-36" r="24" fill="#5aa86b"/>
+      <circle cx="18" cy="-52" r="18" fill="#6bb57a"/>
+    </g>
+    <g id="bush">
+      <circle cx="-14" cy="0" r="14" fill="#4d9b5f"/>
+      <circle cx="8" cy="-4" r="17" fill="#5aa86b"/>
+      <circle cx="24" cy="2" r="11" fill="#4d9b5f"/>
+    </g>
+  </defs>
+
+  <!-- Sky and sun -->
+  <rect width="960" height="720" fill="url(#sky)"/>
+  <circle cx="690" cy="190" r="260" fill="url(#glow)"/>
+  <circle cx="690" cy="190" r="58" fill="#f7c45a"/>
+  <circle cx="690" cy="190" r="44" fill="#f9d277"/>
+
+  <!-- Clouds -->
+  <g fill="#fffaf0" opacity=".9">
+    <path d="M118 150c0-17 14-30 31-30 10 0 19 5 25 12 4-2 9-3 14-3 16 0 29 13 29 29H118z"/>
+    <path d="M790 96c0-13 11-24 24-24 8 0 15 4 19 10 3-1 6-2 10-2 12 0 22 10 22 22h-75z"/>
+  </g>
+
+  <!-- Birds -->
+  <g fill="none" stroke="#7a6a55" stroke-width="2.4" stroke-linecap="round">
+    <path d="M300 118q8-8 16 0q8-8 16 0"/>
+    <path d="M345 92q6-6 12 0q6-6 12 0"/>
+    <path d="M270 82q5-5 10 0q5-5 10 0"/>
+  </g>
+
+  <!-- Deccan plateau hills (flat-topped) -->
+  <path d="M0 382 70 352h120l40-22h130l50 30h90l60-26h150l60 24h100l90 18v60H0z" fill="#c7dcc0"/>
+  <path d="M0 410c80-22 150-30 240-22 70 6 120 26 200 22 90-5 140-32 240-30 110 2 190 22 280 30v60H0z" fill="#b0d2a6"/>
+
+  <!-- Ground -->
+  <path d="M0 430c160-20 320-24 480-20s320 18 480 24v286H0z" fill="url(#ground)"/>
+
+  <!-- Fields (jowar, sugarcane, wheat) -->
+  <path d="M0 470c90-14 170-20 250-22l-40 70c-80 4-150 12-210 22z" fill="#e3cf8a"/>
+  <path d="M0 540c60-10 130-18 210-22l-36 84c-70 6-130 16-174 26z" fill="#9cc97d"/>
+  <path d="M700 452c90 2 180 10 260 22v70c-70-12-150-20-236-24z" fill="#9cc97d"/>
+  <path d="M724 520c86 4 166 12 236 24v80c-58-14-132-24-216-30z" fill="#e3cf8a"/>
+  <g stroke="#c4ae64" stroke-width="2" opacity=".55">
+    <path d="M20 486l-6 30M60 480l-8 32M100 475l-8 34M140 471l-10 36M180 467l-10 38M220 463l-12 40"/>
+    <path d="M770 532l6 70M820 536l6 72M870 541l6 74M920 546l6 76"/>
+  </g>
+  <g stroke="#7fb766" stroke-width="2.2" opacity=".7">
+    <path d="M30 560l-4 44M70 554l-5 46M110 548l-6 48M150 543l-6 50"/>
+    <path d="M760 462l4 52M810 465l4 54M860 469l4 56M910 474l4 58"/>
+  </g>
+
+  <!-- Village road -->
+  <path d="M378 720c30-70 78-130 120-170 34-32 52-60 56-96 2-14 10-22 22-24h20c-10 6-14 14-14 26-2 40-22 72-58 106-46 44-82 98-102 158z" fill="url(#road)"/>
+  <path d="M378 720c30-70 78-130 120-170 34-32 52-60 56-96" fill="none" stroke="#d4b582" stroke-width="2.5"/>
+  <g fill="#cfae7a" opacity=".7">
+    <ellipse cx="470" cy="660" rx="7" ry="3"/><ellipse cx="510" cy="600" rx="5" ry="2.4"/><ellipse cx="540" cy="540" rx="4" ry="2"/>
+  </g>
+
+  <!-- Background trees -->
+  <use href="#neem" transform="translate(250 392) scale(.62)"/>
+  <use href="#neem" transform="translate(640 380) scale(.55)"/>
+
+  <!-- Temple with saffron flag -->
+  <g transform="translate(560 300)">
+    <path d="M44 0v-42" stroke="#7a5537" stroke-width="3"/>
+    <path d="M44 -42l30 9-30 10z" fill="#f08a24"/>
+    <path d="M24 70 30 30c2-10 8-20 14-30 6 10 12 20 14 30l6 40z" fill="#f4e3c3" stroke="#d6b98c" stroke-width="2"/>
+    <path d="M30 34h28M28 50h32" stroke="#d6b98c" stroke-width="2"/>
+    <circle cx="44" cy="-1" r="4" fill="#e3a63c"/>
+    <rect x="4" y="70" width="80" height="44" fill="#f6ead2" stroke="#d6b98c" stroke-width="2"/>
+    <path d="M0 70h88" stroke="#c9a676" stroke-width="5"/>
+    <path d="M34 114V90a10 10 0 0 1 20 0v24z" fill="#8a5a36"/>
+    <rect x="-2" y="114" width="92" height="8" fill="#e4cfa8"/>
+  </g>
+
+  <!-- House: back left -->
+  <g transform="translate(330 368)">
+    <rect x="6" y="34" width="118" height="70" fill="#f3dfb7"/>
+    <path d="M-8 38 22 0h86l30 38z" fill="url(#tilesDark)"/>
+    <path d="M-8 38h146" stroke="#853518" stroke-width="3"/>
+    <rect x="52" y="60" width="26" height="44" fill="#7a4e2d"/>
+    <rect x="18" y="56" width="20" height="18" fill="#6f9bb3"/>
+    <rect x="92" y="56" width="20" height="18" fill="#6f9bb3"/>
+  </g>
+
+  <!-- House: right, with verandah (ota) -->
+  <g transform="translate(640 396)">
+    <rect x="8" y="44" width="170" height="86" fill="#f6e9cf"/>
+    <rect x="8" y="44" width="170" height="10" fill="#e7cf9f"/>
+    <path d="M-14 48 30 0h126l44 48z" fill="url(#tiles)"/>
+    <path d="M-14 48h214" stroke="#9f3f1f" stroke-width="3.5"/>
+    <rect x="76" y="70" width="34" height="60" fill="#7a4e2d"/>
+    <path d="M93 70v60" stroke="#5f3b20" stroke-width="2"/>
+    <rect x="26" y="70" width="28" height="24" fill="#6f9bb3" stroke="#e7cf9f" stroke-width="3"/>
+    <rect x="132" y="70" width="28" height="24" fill="#6f9bb3" stroke="#e7cf9f" stroke-width="3"/>
+    <g fill="#d9bf8e"><rect x="12" y="54" width="7" height="76"/><rect x="167" y="54" width="7" height="76"/></g>
+    <rect x="-4" y="130" width="194" height="12" fill="#e2cda3"/>
+    <!-- tulsi vrindavan -->
+    <g transform="translate(206 104)">
+      <rect x="0" y="14" width="24" height="24" fill="#f0e0be" stroke="#d6b98c" stroke-width="2"/>
+      <circle cx="12" cy="8" r="9" fill="#5aa86b"/><circle cx="6" cy="12" r="6" fill="#4d9b5f"/><circle cx="18" cy="12" r="6" fill="#4d9b5f"/>
+    </g>
+  </g>
+
+  <!-- House: front left, larger -->
+  <g transform="translate(96 420)">
+    <rect x="10" y="50" width="196" height="100" fill="#f8eedb"/>
+    <rect x="10" y="50" width="196" height="12" fill="#ead6ad"/>
+    <path d="M-16 56 36 0h144l52 56z" fill="url(#tiles)"/>
+    <path d="M-16 56h248" stroke="#9f3f1f" stroke-width="4"/>
+    <rect x="88" y="82" width="40" height="68" fill="#7a4e2d"/>
+    <path d="M108 82v68" stroke="#5f3b20" stroke-width="2"/>
+    <circle cx="101" cy="118" r="2.4" fill="#e3a63c"/><circle cx="115" cy="118" r="2.4" fill="#e3a63c"/>
+    <path d="M84 82h48" stroke="#e3a63c" stroke-width="4" stroke-dasharray="4 4"/>
+    <rect x="28" y="84" width="34" height="28" fill="#6f9bb3" stroke="#ead6ad" stroke-width="3"/>
+    <rect x="154" y="84" width="34" height="28" fill="#6f9bb3" stroke="#ead6ad" stroke-width="3"/>
+    <g fill="#dcc394"><rect x="14" y="62" width="8" height="88"/><rect x="194" y="62" width="8" height="88"/></g>
+    <rect x="-2" y="150" width="220" height="14" fill="#e2cda3"/>
+    <!-- rangoli -->
+    <g transform="translate(108 176)">
+      <circle r="11" fill="none" stroke="#e0604a" stroke-width="2.4"/>
+      <circle r="5" fill="#f2b544"/>
+      <g fill="#ffffff"><circle cx="0" cy="-15" r="2.2"/><circle cx="15" cy="0" r="2.2"/><circle cx="0" cy="15" r="2.2"/><circle cx="-15" cy="0" r="2.2"/></g>
+    </g>
+  </g>
+
+  <!-- Foreground trees -->
+  <use href="#neem" transform="translate(58 470) scale(1.05)"/>
+  <use href="#neem" transform="translate(892 470) scale(.95)"/>
+
+  <!-- Bushes and marigolds along the road -->
+  <use href="#bush" transform="translate(330 600)"/>
+  <use href="#bush" transform="translate(600 560) scale(.8)"/>
+  <use href="#bush" transform="translate(250 662) scale(1.1)"/>
+  <g>
+    <circle cx="316" cy="606" r="4" fill="#f2a93b"/><circle cx="342" cy="598" r="4" fill="#f08a24"/><circle cx="356" cy="606" r="3.5" fill="#f2b544"/>
+    <circle cx="590" cy="562" r="3.5" fill="#f2a93b"/><circle cx="612" cy="556" r="3.5" fill="#f08a24"/>
+    <circle cx="236" cy="666" r="4.5" fill="#f08a24"/><circle cx="262" cy="656" r="4" fill="#f2b544"/>
+  </g>
+
+  <!-- Grass tufts -->
+  <g fill="none" stroke="#6ba85a" stroke-width="2.4" stroke-linecap="round">
+    <path d="M150 700l-6-16M156 700l2-18M162 700l8-14"/>
+    <path d="M640 690l-6-14M646 690l2-16M652 690l7-12"/>
+    <path d="M820 700l-5-14M826 700l2-16M832 700l6-12"/>
+    <path d="M420 640l-4-12M425 640l2-14M430 640l5-10"/>
+  </g>
+</svg>

@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
+    // Needed because the app has two root layouts (public `[lang]` and `admin`).
+    globalNotFound: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
